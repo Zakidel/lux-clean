@@ -20,7 +20,7 @@
     house:   { label: "ДОМА И КОТТЕДЖИ",    type: "area",  rate: 180, min: 14400 },
     general: { label: "ГЕНЕРАЛЬНАЯ УБОРКА", type: "area",  rate: 200, min: 5900 },
     repair:  { label: "ПОСЛЕ РЕМОНТА",      type: "area",  rate: 250, min: 6900 },
-    windows: { label: "МЫТЬЁ ОКОН",         type: "sash",  rate: 650, min: 3000 },
+    windows: { label: "МЫТЬЁ ОКОН",         type: "sash",  rate: 800, min: 3000 },
     sofa:    { label: "ХИМЧИСТКА МЕБЕЛИ",   type: "items", min: 3000 }
   };
 
