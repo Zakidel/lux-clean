@@ -280,7 +280,8 @@
     <label class="field"><span>Ваше имя</span><input name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться"></label>
     <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" inputmode="tel"></label>
     <label class="field"><span>Услуга</span><select name="service" id="fService"></select></label>
-    <label class="field"><span>Площадь, м²</span><input name="area" id="fArea" type="number" min="10" max="2000" step="1" value="60" inputmode="numeric"></label>
+    <label class="field" id="fItemWrap" hidden><span>Тип мебели</span><select name="item" id="fItem"></select></label>
+    <label class="field"><span id="fQtyLabel">Площадь, м²</span><input name="qty" id="fQty" type="number" min="1" step="1" value="60" inputmode="numeric"></label>
     <div class="estimate" aria-live="polite">
       <span>Ориентировочная стоимость</span>
       <strong class="gold-text" id="fPrice">—</strong>

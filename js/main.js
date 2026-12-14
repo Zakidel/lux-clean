@@ -8,15 +8,34 @@
   /* 1. CONFIG — edit here ------------------------------------------------- */
   var WHATSAPP_PHONE = "79663006350";
 
-  /* EXAMPLE RATES — replace with real prices.
-     rate = ₽ per m², min = minimum order price in ₽. */
+  /* Prices — variant "в рынке premium", Moscow market check 14.12.2026.
+     Sources: Cenerentola / Золушка (premium 140–160 ₽/м², химчистка дивана 2-мест. 4 000–5 000,
+     3-мест. 5 000–6 000, угловой от 6 000, кресло 2 000 ₽), Клинстер via batop.ru (дом 180 ₽/м²,
+     окно 650 ₽/створка), Чистый лис (генеральная от 200 ₽/м², после ремонта 250 ₽/м²), Nova,
+     Домовёнок (мин. заказ химчистки 3 000 ₽).
+     type: "area" (₽ per m²) | "sash" (₽ per створка) | "items" (₽ per item, see ITEMS).
+     min = minimum order price in ₽. */
   var SERVICES = {
-    vip:     { label: "VIP УБОРКА",        rate: 400, min: 12000 },
-    house:   { label: "ДОМА И КОТТЕДЖИ",   rate: 300, min: 15000 },
-    general: { label: "ГЕНЕРАЛЬНАЯ УБОРКА", rate: 250, min: 8000 },
-    repair:  { label: "ПОСЛЕ РЕМОНТА",     rate: 350, min: 10000 },
-    windows: { label: "МЫТЬЁ ОКОН",        rate: 150, min: 3000 },
-    sofa:    { label: "ХИМЧИСТКА МЕБЕЛИ",  rate: 200, min: 4000 }
+    vip:     { label: "VIP УБОРКА",         type: "area",  rate: 160, min: 14000 },
+    house:   { label: "ДОМА И КОТТЕДЖИ",    type: "area",  rate: 180, min: 14400 },
+    general: { label: "ГЕНЕРАЛЬНАЯ УБОРКА", type: "area",  rate: 200, min: 5900 },
+    repair:  { label: "ПОСЛЕ РЕМОНТА",      type: "area",  rate: 250, min: 6900 },
+    windows: { label: "МЫТЬЁ ОКОН",         type: "sash",  rate: 650, min: 3000 },
+    sofa:    { label: "ХИМЧИСТКА МЕБЕЛИ",   type: "items", min: 3000 }
+  };
+
+  var ITEMS = {
+    sofa2:    { label: "2-местный диван",       price: 4000 },
+    sofa3:    { label: "3-местный диван",       price: 5000 },
+    corner:   { label: "Угловой диван",         price: 6000 },
+    armchair: { label: "Кресло",                price: 2000 }
+  };
+
+  /* defaults / limits of the quantity input per pricing type */
+  var QTY_UI = {
+    area:  { label: "Площадь, м²",          def: 60, max: 2000 },
+    sash:  { label: "Количество створок",   def: 4,  max: 500 },
+    items: { label: "Количество, шт.",      def: 1,  max: 50 }
   };
 
   var doc = document;
@@ -78,7 +97,8 @@
   var modal = $("#orderModal");
   var form = $("#orderForm");
   if (!modal || !form) return;
-  var fService = $("#fService"), fArea = $("#fArea"), fPrice = $("#fPrice"), err = $("#formErr");
+  var fService = $("#fService"), fQty = $("#fQty"), fPrice = $("#fPrice"), err = $("#formErr");
+  var fItem = $("#fItem"), fItemWrap = $("#fItemWrap"), fQtyLabel = $("#fQtyLabel");
   var title = $("#modal-title");
   var lastFocus = null;
 
@@ -87,28 +107,58 @@
     o.value = k; o.textContent = SERVICES[k].label;
     fService.appendChild(o);
   });
+  Object.keys(ITEMS).forEach(function (k) {
+    var o = doc.createElement("option");
+    o.value = k; o.textContent = ITEMS[k].label + " — " + fmt0(ITEMS[k].price);
+    fItem.appendChild(o);
+  });
 
-  function fmt(n) { return n.toLocaleString("ru-RU").replace(/\u00a0/g, " ") + " ₽"; }
+  function fmt0(n) { return n.toLocaleString("ru-RU").replace(/\u00a0/g, " ") + " ₽"; }
+  function fmt(n) { return fmt0(n); }
+
+  /* switch label / unit of the quantity field to match the selected service */
+  function syncFields() {
+    var s = SERVICES[fService.value];
+    var ui = QTY_UI[s.type];
+    fQtyLabel.textContent = ui.label;
+    fQty.max = ui.max;
+    fItemWrap.hidden = s.type !== "items";
+    fQty.value = ui.def;
+    estimate();
+  }
+
+  /* returns { price, detail } or null if quantity is invalid */
   function estimate() {
     var s = SERVICES[fService.value];
-    var area = parseFloat(fArea.value);
-    if (!s || !(area > 0)) { fPrice.textContent = "—"; return null; }
-    var price = Math.max(s.min, Math.round(area * s.rate / 100) * 100);
+    var qty = parseFloat(fQty.value);
+    if (!s || !(qty > 0)) { fPrice.textContent = "—"; return null; }
+    qty = Math.min(qty, QTY_UI[s.type].max);
+    var raw, detail;
+    if (s.type === "items") {
+      var it = ITEMS[fItem.value] || ITEMS.sofa2;
+      raw = it.price * qty;
+      detail = it.label + " × " + qty + " шт.";
+    } else {
+      raw = s.rate * qty;
+      detail = s.type === "sash" ? qty + " створок" : qty + " м²";
+    }
+    var price = Math.max(s.min, Math.round(raw));
     fPrice.textContent = "от " + fmt(price);
-    return price;
+    return { price: price, detail: detail };
   }
-  fService.addEventListener("change", estimate);
-  fArea.addEventListener("input", estimate);
+  fService.addEventListener("change", syncFields);
+  fItem.addEventListener("change", estimate);
+  fQty.addEventListener("input", estimate);
 
   function openModal(mode, service) {
     lastFocus = doc.activeElement;
     title.textContent = mode === "calc" ? "Рассчитать стоимость" : "Заказать уборку";
     if (service && SERVICES[service]) fService.value = service;
     err.hidden = true;
-    estimate();
+    syncFields();
     if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
     // focus the most relevant field
-    setTimeout(function () { (mode === "calc" ? fArea : form.elements.name).focus(); }, 60);
+    setTimeout(function () { (mode === "calc" ? fQty : form.elements.name).focus(); }, 60);
   }
   function closeModal() {
     if (typeof modal.close === "function") modal.close(); else modal.removeAttribute("open");
@@ -140,15 +190,16 @@
     }
     err.hidden = true;
     var s = SERVICES[fService.value];
-    var price = estimate();
+    var est = estimate();
+    var qtyLabel = { area: "Площадь: ", sash: "Окна: ", items: "Мебель: " }[s.type];
     var text = [
       "Здравствуйте! Хочу заказать уборку (LUX CLEAN).",
       "Имя: " + name,
       "Телефон: " + phone,
       "Услуга: " + s.label,
-      "Площадь: " + (fArea.value || "—") + " м²",
-      price ? "Ориентировочная стоимость: от " + fmt(price) : ""
-    ].filter(Boolean).join("\n");
+      est ? qtyLabel + est.detail : "",
+      est ? "Ориентировочная стоимость: от " + fmt(est.price) : ""
+    ].filter(Boolean).join("\\n");
     var url = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(text);
     window.open(url, "_blank", "noopener");
     closeModal();
