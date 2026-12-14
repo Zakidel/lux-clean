@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUX CLEAN — Premium Cleaning Service | Клининг премиум-класса в Москве</title>
+<meta name="description" content="LUX CLEAN — профессиональный клининг премиум-класса для квартир, домов и коммерческих помещений в Москве и Московской области. Гарантия качества, безопасные средства, пунктуальность.">
+<meta name="theme-color" content="#080808">
+<link rel="canonical" href="https://zakidel.github.io/lux-clean/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="LUX CLEAN">
+<meta property="og:title" content="LUX CLEAN — Чистота, достойная вашего пространства">
+<meta property="og:description" content="Профессиональный клининг премиум-класса в Москве и Московской области.">
+<meta property="og:url" content="https://zakidel.github.io/lux-clean/">
+<meta property="og:image" content="https://zakidel.github.io/lux-clean/assets/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Fonts: serif for headings, sans for body (Cyrillic subsets) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="assets/img/hero.webp" type="image/webp">
+</head>
+<body>
+
+<!-- ============ SVG SPRITE: gradient + all icons (stroke uses the gold→copper gradient) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gc" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D4AC68"/><stop offset=".5" stop-color="#B58A45"/><stop offset="1" stop-color="#A66E45"/>
+    </linearGradient>
+  </defs>
+  <!-- Logo crest: diamond with an "M" -->
+  <symbol id="crest" viewBox="0 0 48 48">
+    <g fill="none" stroke="url(#gc)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M24 2.5 45.5 24 24 45.5 2.5 24Z" stroke-width="1.6"/>
+      <path d="M24 8.5 39.5 24 24 39.5 8.5 24Z" stroke-width=".7" opacity=".7"/>
+      <path d="M15.5 31V17.5L24 27l8.5-9.5V31" stroke-width="2.4"/>
+    </g>
+  </symbol>
+  <g fill="none" stroke="url(#gc)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-diamond" viewBox="0 0 48 48"><path d="M14 9h20l8 11-18 20L6 20z"/><path d="M6 20h36M18 20l6-11 6 11M18 20l6 20 6-20"/></symbol>
+    <symbol id="i-house" viewBox="0 0 48 48"><path d="M5 23 24 7l19 16"/><path d="M10 20v21h28V20"/><path d="M20 41V29h8v12"/><path d="M33 12v6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 48 48"><path d="M20 8c1.5 9 4 12 13 14-9 2-11.500 5-13 14-1.500-9-4-12-13-14 9-2 11.500-5 13-14z"/><path d="M37 5c.5 3 1.300 4 4 4.500-2.700.5-3.500 1.500-4 4.500-.5-3-1.300-4-4-4.500 2.700-.5 3.500-1.500 4-4.500zM37 32c.5 3 1.300 4 4 4.500-2.700.5-3.500 1.500-4 4.500-.5-3-1.300-4-4-4.500 2.700-.5 3.500-1.500 4-4.500z"/></symbol>
+    <symbol id="i-roller" viewBox="0 0 48 48"><rect x="7" y="6" width="28" height="11" rx="2"/><path d="M35 11.500h5v10H24v6"/><rect x="21" y="27.500" width="6" height="14" rx="1.500"/></symbol>
+    <symbol id="i-window" viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="38" rx="1.500"/><path d="M24 5v38M8 24h32"/><path d="M13 12l4-3M13 19l8-6" opacity=".8"/></symbol>
+    <symbol id="i-armchair" viewBox="0 0 48 48"><path d="M12 22v-8a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v8"/><path d="M12 22a4 4 0 0 0-4 4v9h32v-9a4 4 0 0 0-4-4 4 4 0 0 0-4 4v3H16v-3a4 4 0 0 0-4-4z"/><path d="M12 35v5M36 35v5"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 48 48"><path d="M6 33 4 14l11 9 9-13 9 13 11-9-2 19z"/><path d="M8 39h32"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4 8 10v13c0 10 7 17 16 21 9-4 16-11 16-21V10z"/><path d="m16 24 6 6 11-12"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M10 38C6 20 18 8 42 6c1 24-10 36-26 34"/><path d="M10 38C18 28 26 21 34 15"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/><path d="M24 6v2M24 40v2M6 24h2M40 24h2" opacity=".7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 43S9 30 9 19a15 15 0 0 1 30 0c0 11-15 24-15 24z"/><circle cx="24" cy="19" r="5.500"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 48 48"><path d="M13 5h7l4 10-5 3a24 24 0 0 0 11 11l3-5 10 4v7a4 4 0 0 1-4 4C21 39 9 27 9 9a4 4 0 0 1 4-4z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 48 48"><path d="M24 5a19 19 0 0 0-16 29l-3 9 9-3A19 19 0 1 0 24 5z"/><path d="M17 15c-2 3-1 7 3 12s9 7 12 5l1-3-5-3-2 2c-3-1-6-4-7-7l2-2-3-5z"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 48 48"><path d="M43 7 4 22l10 4 4 13 6-7 9 7z"/><path d="m14 26 22-14-16 19"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="11"/><circle cx="24" cy="24" r="8.500"/><circle cx="34" cy="14" r="1.200"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></symbol>
+  </g>
+</svg>
+
+<a class="skip" href="#main">К содержанию</a>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header__in">
+    <a class="logo" href="#home" aria-label="LUX CLEAN — на главную">
+      <svg class="crest " viewBox="0 0 48 48" aria-hidden="true"><use href="#crest"/></svg>
+      <span class="logo__txt"><span class="logo__name">LUX CLEAN</span><span class="logo__sub">PREMIUM CLEANING SERVICE</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li><a href="#home" class="nav__link">Главная</a></li>
+        <li><a href="#services" class="nav__link">Услуги</a></li>
+        <li><a href="#about" class="nav__link">О нас</a></li>
+        <li><a href="#advantages" class="nav__link">Преимущества</a></li>
+        <li><a href="#process" class="nav__link">Как мы работаем</a></li>
+        <li><a href="#contacts" class="nav__link">Контакты</a></li>
+      </ul>
+      <button class="btn btn--outline nav__cta" type="button" data-open-order>Заказать уборку</button>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <picture class="hero__bg">
+    <source srcset="assets/img/hero.webp" type="image/webp">
+    <img src="assets/img/hero.jpg" alt="Роскошный интерьер: чёрный мрамор с золотистыми прожилками, камин, люстра и панорамные окна" fetchpriority="high">
+  </picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="container hero__in">
+    <div class="hero__text">
+      <p class="hero__brand" id="hero-title"><span class="gold-text shimmer">LUX CLEAN</span></p>
+      <p class="hero__tag"><span>PREMIUM CLEANING SERVICE</span><i class="orn" aria-hidden="true"></i></p>
+      <h1 class="hero__title">Чистота, достойная вашего пространства.</h1>
+      <p class="hero__desc">Профессиональный клининг премиум-класса для квартир, домов и коммерческих помещений в Москве и Московской области.</p>
+      <div class="hero__btns">
+        <button class="btn btn--fill" type="button" data-open-order>Заказать уборку <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn--outline" type="button" data-open-order="calc">Рассчитать стоимость</button>
+      </div>
+      <ul class="hero__feats">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>Гарантия качества</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span>Безопасные средства</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>Пунктуальность и точность</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow"><span>НАШИ УСЛУГИ</span></p>
+      <h2 class="section__title" id="services-title">Профессиональная уборка для любого пространства</h2>
+    </header>
+    <ul class="cards">
+      <li class="card reveal" style="--d:0ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-diamond"/></svg>
+        <h3 class="card__title">VIP УБОРКА</h3>
+        <i class="rule" aria-hidden="true"></i>
+        <p class="card__text">Индивидуальный подход и безупречный результат для самых требовательных клиентов.</p>
+      </li>
+      <li class="card reveal" style="--d:70ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>
+        <h3 class="card__title">ДОМА И КОТТЕДЖИ</h3>
+        <i class="rule" aria-hidden="true"></i>
+        <p class="card__text">Комплексная уборка частных домов и коттеджей любой площади.</p>
+      </li>
+      <li class="card reveal" style="--d:140ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        <h3 class="card__title">ГЕНЕРАЛЬНАЯ УБОРКА</h3>
+        <i class="rule" aria-hidden="true"></i>
+        <p class="card__text">Полное очищение помещения и наведение идеального порядка в каждой детали.</p>
+      </li>
+      <li class="card reveal" style="--d:210ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-roller"/></svg>
+        <h3 class="card__title">ПОСЛЕ РЕМОНТА</h3>
+        <i class="rule" aria-hidden="true"></i>
+        <p class="card__text">Уберём строительную пыль и загрязнения, подготовим помещение к комфортной жизни.</p>
+      </li>
+      <li class="card reveal" style="--d:280ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-window"/></svg>
+        <h3 class="card__title">МЫТЬЁ ОКОН</h3>
+        <i class="rule" aria-hidden="true"></i>
+        <p class="card__text">Идеальная чистота стёкол без разводов, даже в труднодоступных местах.</p>
+      </li>
+      <li class="card reveal" style="--d:350ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-armchair"/></svg>
+        <h3 class="card__title">ХИМЧИСТКА МЕБЕЛИ</h3>
+        <i class="rule" aria-hidden="true"></i>
+        <p class="card__text">Глубокая чистка мягкой мебели и текстиля с безопасными средствами.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT (compact) ============ -->
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container about__in reveal">
+    <svg class="crest about__crest" viewBox="0 0 48 48" aria-hidden="true"><use href="#crest"/></svg>
+    <div>
+      <p class="eyebrow eyebrow--left"><span>О НАС</span></p>
+      <h2 class="about__title" id="about-title">Сервис, в котором важна каждая деталь</h2>
+      <p class="about__text">LUX CLEAN — клининговая компания премиум-класса. Мы работаем с квартирами, частными домами и коммерческими пространствами, где ценят безупречный порядок, деликатное отношение к интерьеру и уважение ко времени клиента. Индивидуальный подход, проверенные специалисты и безопасные средства — основа нашей работы.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADVANTAGES ============ -->
+<section class="section advantages" id="advantages" aria-labelledby="adv-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow"><span id="adv-title">ПОЧЕМУ ВЫБИРАЮТ LUX CLEAN</span></p>
+    </header>
+    <ul class="advs">
+      <li class="adv reveal" style="--d:0ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
+        <h3 class="adv__title">ПРЕМИАЛЬНЫЙ СЕРВИС</h3>
+        <p class="adv__text">Высокие стандарты качества и внимание к каждой детали.</p>
+      </li>
+      <li class="adv reveal" style="--d:80ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+        <h3 class="adv__title">ПРОВЕРЕННЫЕ СПЕЦИАЛИСТЫ</h3>
+        <p class="adv__text">Опытная команда профессионалов своего дела.</p>
+      </li>
+      <li class="adv reveal" style="--d:160ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <h3 class="adv__title">БЕЗОПАСНЫЕ СРЕДСТВА</h3>
+        <p class="adv__text">Используем только экологичные и сертифицированные средства.</p>
+      </li>
+      <li class="adv reveal" style="--d:240ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>
+        <h3 class="adv__title">ТОЧНОСТЬ И ПУНКТУАЛЬНОСТЬ</h3>
+        <p class="adv__text">Приезжаем вовремя и работаем без задержек.</p>
+      </li>
+      <li class="adv reveal" style="--d:320ms">
+        <svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        <h3 class="adv__title">КОНТРОЛЬ КАЧЕСТВА</h3>
+        <p class="adv__text">Проверяем результат перед сдачей работы.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PROCESS (compact) ============ -->
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow"><span>КАК МЫ РАБОТАЕМ</span></p>
+      <h2 class="section__title section__title--sm" id="process-title">Четыре простых шага к идеальной чистоте</h2>
+    </header>
+    <ol class="steps">
+      <li class="step reveal" style="--d:0ms"><span class="step__num gold-text">01</span><h3 class="step__title">Заявка</h3><p class="step__text">Оставляете заявку на сайте или связываетесь с нами в мессенджере.</p></li>
+      <li class="step reveal" style="--d:80ms"><span class="step__num gold-text">02</span><h3 class="step__title">Расчёт стоимости</h3><p class="step__text">Уточняем детали и называем итоговую стоимость до начала работ.</p></li>
+      <li class="step reveal" style="--d:160ms"><span class="step__num gold-text">03</span><h3 class="step__title">Уборка</h3><p class="step__text">Приезжаем в согласованное время и выполняем работу по чек-листу.</p></li>
+      <li class="step reveal" style="--d:240ms"><span class="step__num gold-text">04</span><h3 class="step__title">Контроль качества</h3><p class="step__text">Проверяем результат вместе с вами и сдаём объект.</p></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACTS + FOOTER ============ -->
+<footer class="contacts" id="contacts" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__info reveal">
+      <h2 class="contacts__title" id="contacts-title">СВЯЖИТЕСЬ С НАМИ</h2>
+      <i class="rule" aria-hidden="true"></i>
+      <a class="contacts__phone" href="tel:+79663006350"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 (966) 300-63-50</span></a>
+      <p class="contacts__region"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Москва и Московская область</span></p>
+    </div>
+
+    <ul class="channels reveal" style="--d:80ms">
+      <li><a class="channel" href="https://wa.me/79663006350" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span class="channel__name">WhatsApp</span><span class="channel__act">Написать</span></a></li>
+      <li><a class="channel" href="https://t.me/+79663006350" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg><span class="channel__name">Telegram</span><span class="channel__act">Написать</span></a></li>
+      <li><a class="channel" href="tel:+79663006350"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span class="channel__name">Позвонить</span><span class="channel__act">Прямой звонок</span></a></li>
+    </ul>
+
+    <figure class="qr reveal" style="--d:160ms">
+      <div class="qr__box">
+        <img src="assets/img/qr.svg" alt="QR-код для перехода на сайт LUX CLEAN" width="132" height="132">
+        <span class="qr__logo"><svg class="crest " viewBox="0 0 48 48" aria-hidden="true"><use href="#crest"/></svg></span>
+      </div>
+      <figcaption>НАВЕДИТЕ КАМЕРУ<br><small>для перехода на сайт</small></figcaption>
+    </figure>
+  </div>
+
+  <div class="container bottom">
+    <p class="bottom__copy">© 2024 LUX CLEAN. Все права защищены.</p>
+    <nav class="bottom__links" aria-label="Документы"><a href="privacy.html">Политика конфиденциальности</a><a href="offer.html">Договор оферты</a></nav>
+    <ul class="social">
+      <li><a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+      <li><a href="https://wa.me/79663006350" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+      <li><a href="https://t.me/+79663006350" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- Mobile sticky quick-contact bar -->
+<div class="quickbar" aria-label="Быстрая связь">
+  <a href="https://wa.me/79663006350" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="https://t.me/+79663006350" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+  <a href="tel:+79663006350"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+</div>
+
+<!-- ============ ORDER MODAL ============ -->
+<dialog class="modal" id="orderModal" aria-labelledby="modal-title">
+  <form class="modal__form" id="orderForm" method="dialog" novalidate>
+    <button class="modal__close" type="button" data-close aria-label="Закрыть">&times;</button>
+    <svg class="crest modal__crest" viewBox="0 0 48 48" aria-hidden="true"><use href="#crest"/></svg>
+    <h2 class="modal__title" id="modal-title">Заказать уборку</h2>
+    <p class="modal__lead">Оставьте данные — заявка уйдёт нам в WhatsApp, и мы свяжемся с вами.</p>
+    <label class="field"><span>Ваше имя</span><input name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+    <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" inputmode="tel"></label>
+    <label class="field"><span>Услуга</span><select name="service" id="fService"></select></label>
+    <label class="field"><span>Площадь, м²</span><input name="area" id="fArea" type="number" min="10" max="2000" step="1" value="60" inputmode="numeric"></label>
+    <div class="estimate" aria-live="polite">
+      <span>Ориентировочная стоимость</span>
+      <strong class="gold-text" id="fPrice">—</strong>
+      <small>Расчёт предварительный. Точную цену назовём после уточнения деталей.</small>
+    </div>
+    <p class="form__err" id="formErr" role="alert" hidden></p>
+    <button class="btn btn--fill btn--block" type="submit">Отправить в WhatsApp <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </form>
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>
