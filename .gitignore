@@ -7,3 +7,16 @@ __pycache__/
 .idea/
 .vscode/
 *.log
+
+# Environment files (keep the example template)
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
